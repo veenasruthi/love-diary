@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 💘</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    overflow: hidden;
+}
+
+h1, h2 {
+    margin-top: 40px;
+    color: #d6336c;
+}
+
+.btn {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    margin: 10px;
+    position: relative;
+    z-index: 10;
+    transition: transform 0.2s;
+}
+
+.btn.anger {
+    background: red;
+    transform: rotate(-10deg);
+    animation: shake 0.5s infinite;
+}
+
+.option {
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
+}
+
+video {
+    margin-top: 20px;
+    width: 300px;
+    border-radius: 15px;
+    z-index: 10;
+    position: relative;
+}
+
+img {
+    width: 250px;
+    margin-top: 20px;
+    border-radius: 20px;
+    z-index: 10;
+    position: relative;
+}
+
+/* Heart style for background */
+.heart {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: pink;
+    transform: rotate(45deg);
+    opacity: 0.8;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.8);
+    z-index: 1;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: pink;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -15px;
+    left: 0;
+}
+
+.heart::after {
+    left: -15px;
+    top: 0;
+}
+
+@keyframes floatDrift {
+    0% { transform: translate(0, 100vh) rotate(0deg) scale(1); opacity:0; }
+    10% { opacity:1; }
+    50% { transform: translate(20px,50vh) rotate(180deg) scale(1.1); }
+    100% { transform: translate(-20px,-10vh) rotate(360deg) scale(0.9); opacity:0; }
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity:1; }
+    to { transform: translateY(-100vh); opacity:0; }
+}
+
+@keyframes shake {
+    0% { transform: rotate(-10deg); }
+    25% { transform: rotate(10deg); }
+    50% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+    100% { transform: rotate(-10deg); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hey, this is your love 💌</h1>
+<h2>Will you be my Valentine? 💘</h2>
+
+<video id="valVideo" src="video.mp4" autoplay muted playsinline></video>
+
+<br>
+<button class="btn" onclick="answerYes()">Yes 💖</button>
+<button class="btn" id="noBtn" onclick="answerNo()">No 😢</button>
+
+<script>
+/* Background fluffy hearts */
+function createBackgroundHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animation = `floatDrift ${5 + Math.random() * 5}s linear forwards`;
+    heart.style.width = heart.style.height = (20 + Math.random() * 30) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createBackgroundHeart, 200);
+
+/* Moving No button */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+    noBtn.style.position = "absolute";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+});
+
+const video = document.getElementById("valVideo");
+
+/* Valentine flow */
+function answerYes() {
+    video.muted = false;
+    video.play();
+    document.body.innerHTML = `
+        <h1>You said YES! 💖</h1>
+        <p style="font-size:20px;">Look at this memory 🥰</p>
+        <img src="image.png" alt="Special Image">
+        <br><br>
+        <button class="btn" onclick="ringQuestion()">One More Question 💍</button>
+    `;
+}
+
+function answerNo() {
+    alert("Hmm… try thinking again 😌");
+}
+
+function ringQuestion() {
+    document.body.innerHTML = `
+        <h1>Would you accept this ring? 💍</h1>
+        <div style="font-size:80px;">💍</div>
+        <br>
+        <button class="btn" onclick="dateQuestion()">Yes, forever 💞</button>
+    `;
+}
+
+function dateQuestion() {
+    document.body.innerHTML = `
+        <h1>When did we first propose? 💕</h1>
+        <div style="margin-top:30px;">
+            <button class="option" onclick="checkAnswer('Oct11')">October 11</button><br><br>
+            <button class="option" onclick="checkAnswer('Oct1')">October 1</button><br><br>
+            <button class="option" onclick="checkAnswer('Oct10')">October 10</button><br><br>
+            <button class="option" onclick="checkAnswer('Oct20')">October 20 ❤️</button>
+        </div>
+    `;
+}
+
+/* Cute heart animation when October 20 is clicked */
+function checkAnswer(answer) {
+    if (answer === "Oct20") {
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "fixed";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.transform = "translate(-50%, -50%)";
+        heart.style.fontSize = "50px";
+        heart.style.opacity = "1";
+        heart.style.zIndex = "10";
+        heart.style.transition = "all 1s ease-out";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.style.transform = "translate(-50%, -200%) scale(1.5)";
+            heart.style.opacity = "0";
+        }, 50);
+
+        setTimeout(finalQuestion, 1300);
+    } else {
+        alert("Not quite… try again 💕");
+    }
+}
+
+/* ================= Final Love Amount Question ================== */
+function finalQuestion() {
+    document.body.innerHTML = `
+        <h1>How much do you love me? 💖</h1>
+        <div style="margin-top:30px;">
+            <button class="option" onclick="loveAnswer('1')">1</button>
+            <button class="option" onclick="loveAnswer('infiniteKisses')">Infinite Kisses 💋</button>
+            <button class="option" id="noLove" onclick="loveAnswer('no')">No 😡</button>
+        </div>
+    `;
+}
+
+function loveAnswer(choice) {
+    if(choice === "no") {
+        const noBtn = document.getElementById("noLove");
+        noBtn.classList.add("anger");
+        alert("How dare you say NO! 💢");
+    } else if(choice === "infiniteKisses") {
+        for(let i=0; i<100; i++) {
+            const kiss = document.createElement("div");
+            kiss.innerHTML = "💋";
+            kiss.style.position = "fixed";
+            kiss.style.left = Math.random()*100 + "vw";
+            kiss.style.bottom = "0px";
+            kiss.style.fontSize = 24 + Math.random()*30 + "px";
+            kiss.style.animation = `floatDrift ${3 + Math.random()*3}s linear forwards`;
+            document.body.appendChild(kiss);
+        }
+        alert("Infinite kisses for you! 💋💋💋");
+
+        // ❤️ Final love paragraph
+        const finalPara = document.createElement("p");
+        finalPara.style.fontSize = "22px";
+        finalPara.style.color = "#d6336c";
+        finalPara.style.marginTop = "30px";
+        finalPara.innerText = "I love you more than words can say. Every day with you feels like a dream, and my heart is yours forever. You are my everything, my sunshine, my joy, my love. 💖💞";
+        document.body.appendChild(finalPara);
+    } else {
+        alert("Aww! 💖");
+
+        const finalPara = document.createElement("p");
+        finalPara.style.fontSize = "22px";
+        finalPara.style.color = "#d6336c";
+        finalPara.style.marginTop = "30px";
+        finalPara.innerText = "I love you more than words can say. Every day with you feels like a dream, and my heart is yours forever. You are my everything, my sunshine, my joy, my love. 💖💞";
+        document.body.appendChild(finalPara);
+    }
+}
+</script>
+</body>
+</html>
